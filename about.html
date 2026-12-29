@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Project — EcoVision AI</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta name="description" content="Technical architecture, OpenCV DNN MobileNetV2 pipeline, technology stack, and academic overview of EcoVision AI.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+    <div id="globalDemoBanner" class="demo-top-banner d-none">
+        <div class="container d-flex align-items-center justify-content-center gap-2 text-center">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            <span><strong>Demo Mode Active:</strong> Pretrained ONNX model file is unavailable. Running OpenCV visual heuristic fallback.</span>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg eco-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <span class="brand-mark"><i class="bi bi-recycle"></i></span>
+                <span class="brand-text">EcoVision <span>AI</span></span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#ecoNav" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="ecoNav">
+                <ul class="navbar-nav mx-auto gap-1 my-2 my-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="classify.html">Classify E-Waste</a></li>
+                    <li class="nav-item"><a class="nav-link" href="history.html">History</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="about.html">About Project</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" id="navEngineStatus" class="engine-pill" data-bs-toggle="modal" data-bs-target="#apiSettingsModal">
+                        <span class="dot"></span>Checking API
+                    </button>
+                    <a href="classify.html" class="btn btn-eco btn-sm px-3 py-2">
+                        <i class="bi bi-upload me-1"></i>Scan Item
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-banner">
+            <div class="container">
+                <div class="section-eyebrow">Academic Mini Project Documentation</div>
+                <h1>Intelligent E-Waste Classification Using Computer Vision</h1>
+                <p class="text-slate mb-0" style="max-width: 740px;">
+                    EcoVision AI is a pure-Java full-stack web application built to help individuals and campuses sort discarded electronics accurately
+                    into safe recycling streams using OpenCV DNN deep learning and structured environmental guidance.
+                </p>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container">
+                <!-- Problem & Objectives -->
+                <div class="row g-4 mb-5">
+                    <div class="col-lg-6 reveal-up">
+                        <div class="eco-card p-4 h-100">
+                            <h5 class="fw-bold mb-3"><i class="bi bi-exclamation-diamond text-emerald me-2"></i>Problem Statement</h5>
+                            <p class="small text-slate">
+                                Rapid consumer electronics upgrades generate millions of tonnes of e-waste globally each year.
+                                When discarded phones, lithium batteries, circuit boards, and accessories are mixed with municipal trash,
+                                toxic heavy metals (lead, cadmium, lithium electrolyte, mercury) leach into soil and groundwater while
+                                valuable recoverable gold, copper, and cobalt are lost.
+                            </p>
+                            <p class="small text-slate mb-0">
+                                Manual sorting is slow and error-prone. EcoVision AI lowers that barrier with instant, browser-based
+                                image classification and clear disposal instructions backed by a reliable Java backend.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 reveal-up">
+                        <div class="eco-card p-4 h-100">
+                            <h5 class="fw-bold mb-3"><i class="bi bi-bullseye text-emerald me-2"></i>Key Objectives</h5>
+                            <ul class="eco-checklist mb-0">
+                                <li><i class="bi bi-check2-circle text-emerald"></i><span>Build a pure-Java REST backend using <strong>Spring Boot 3.4</strong>, <strong>Maven</strong>, and <strong>MySQL 8</strong> (no Python or Flask).</span></li>
+                                <li><i class="bi bi-check2-circle text-emerald"></i><span>Run genuine neural network inference in Java using <strong>OpenCV 4.9 DNN</strong> with pretrained <strong>MobileNetV2 (ONNX)</strong>.</span></li>
+                                <li><i class="bi bi-check2-circle text-emerald"></i><span>Classify uploads into 5 distinct categories: Mobile Phones, Batteries, Computers &amp; Laptops, Circuit Boards, and Electronic Accessories.</span></li>
+                                <li><i class="bi bi-check2-circle text-emerald"></i><span>Provide transparent confidence scores, OpenCV edge/contour visual diagnostics, and safe recycling steps.</span></li>
+                                <li><i class="bi bi-check2-circle text-emerald"></i><span>Support decoupled cloud deployment (frontend on Vercel, backend Docker container on Render/Railway).</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Architecture -->
+                <div class="section-heading reveal-up">
+                    <div class="section-eyebrow">System Architecture</div>
+                    <h2 class="section-title">End-to-End Request Pipeline</h2>
+                </div>
+                <div class="row g-3 mb-5 align-items-stretch reveal-up">
+                    <div class="col-md-3">
+                        <div class="arch-node">
+                            <div class="arch-icon"><i class="bi bi-window-desktop"></i></div>
+                            <h6 class="fw-bold mb-1">Frontend (Vercel)</h6>
+                            <p class="small text-muted mb-0">HTML5, CSS3, Bootstrap 5, JS ES6+ &amp; Chart.js calling REST APIs via CORS.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="arch-node">
+                            <div class="arch-icon"><i class="bi bi-hdd-network"></i></div>
+                            <h6 class="fw-bold mb-1">Spring Boot API</h6>
+                            <p class="small text-muted mb-0">Java 21 controllers validate multipart uploads, coordinate services, and return JSON DTOs.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="arch-node">
+                            <div class="arch-icon"><i class="bi bi-cpu"></i></div>
+                            <h6 class="fw-bold mb-1">OpenCV DNN Engine</h6>
+                            <p class="small text-muted mb-0">Imgproc preprocessing, Canny/Sobel/HSV features + MobileNetV2 ONNX softmax inference.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="arch-node">
+                            <div class="arch-icon"><i class="bi bi-database"></i></div>
+                            <h6 class="fw-bold mb-1">MySQL 8 Database</h6>
+                            <p class="small text-muted mb-0">Spring Data JPA persists predictions, CV diagnostics, thumbnails &amp; timestamps.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Model Transparency Note -->
+                <div class="eco-card p-4 mb-5 reveal-up" style="border-left: 4px solid var(--eco-emerald);">
+                    <h5 class="fw-bold mb-2"><i class="bi bi-info-circle text-emerald me-2"></i>AI Model &amp; Honesty Statement</h5>
+                    <p class="small text-slate mb-2">
+                        EcoVision AI does <strong>not</strong> use random predictions or fake confidence numbers. Every classification executes
+                        <strong>real MobileNetV2 (ONNX)</strong> forward-pass inference via <code>org.opencv.dnn.Dnn.readNetFromONNX</code>
+                        on CPU in Java (typically 60–150 ms per image), returning genuine softmax probabilities from the model's 1,000 ImageNet classes.
+                    </p>
+                    <p class="small text-slate mb-2">
+                        <strong>Handling ImageNet-1000 limitations transparently:</strong> Standard ImageNet-1000 recognizes devices such as
+                        <code>laptop</code>, <code>notebook</code>, <code>desktop computer</code>, <code>mouse</code>, <code>iPod</code>,
+                        <code>cellular telephone</code>, and <code>remote control</code> directly, but lacks dedicated classes for
+                        <em>printed circuit boards (PCBs)</em> and <em>household AA/9V batteries</em>. To bridge that gap accurately without
+                        fabricating labels, EcoVision AI fuses real MobileNetV2 probabilities with deterministic OpenCV computer vision features
+                        (HSV solder-mask green ratio, copper/gold casing ratio, Canny edge density, Sobel vertical gradient ratio, and IC contour geometry).
+                    </p>
+                    <p class="small text-slate mb-0">
+                        <strong>Demo Mode fallback:</strong> If the <code>mobilenetv2-12.onnx</code> model file is removed or unavailable at runtime,
+                        the backend automatically switches to <code>demoMode = true</code>, displays an amber <strong>Demo Mode</strong> banner across
+                        every page, and explicitly labels outputs as OpenCV heuristic estimates.
+                    </p>
+                </div>
+
+                <!-- Technology Stack -->
+                <div class="section-heading reveal-up">
+                    <div class="section-eyebrow">Technology Stack</div>
+                    <h2 class="section-title">Tools &amp; Libraries Used</h2>
+                </div>
+                <div class="row g-3 mb-5 reveal-up">
+                    <div class="col-6 col-md-4 col-lg-3"><div class="eco-card p-3 h-100"><strong class="text-ink d-block">Java 21 &amp; Spring Boot 3.4</strong><span class="small text-muted">Primary backend REST API &amp; DI</span></div></div>
+                    <div class="col-6 col-md-4 col-lg-3"><div class="eco-card p-3 h-100"><strong class="text-ink d-block">OpenCV 4.9 (Java)</strong><span class="small text-muted">org.openpnp bundled natives + DNN</span></div></div>
+                    <div class="col-6 col-md-4 col-lg-3"><div class="eco-card p-3 h-100"><strong class="text-ink d-block">MobileNetV2 (ONNX)</strong><span class="small text-muted">14 MB pretrained ImageNet CNN</span></div></div>
+                    <div class="col-6 col-md-4 col-lg-3"><div class="eco-card p-3 h-100"><strong class="text-ink d-block">MySQL 8 &amp; JPA</strong><span class="small text-muted">Hibernate ORM persistent storage</span></div></div>
+                    <div class="col-6 col-md-4 col-lg-3"><div class="eco-card p-3 h-100"><strong class="text-ink d-block">Apache Maven</strong><span class="small text-muted">Dependency &amp; build management</span></div></div>
+                    <div class="col-6 col-md-4 col-lg-3"><div class="eco-card p-3 h-100"><strong class="text-ink d-block">Bootstrap 5.3</strong><span class="small text-muted">Responsive UI grid &amp; components</span></div></div>
+                    <div class="col-6 col-md-4 col-lg-3"><div class="eco-card p-3 h-100"><strong class="text-ink d-block">Chart.js 4</strong><span class="small text-muted">Live category analytics charts</span></div></div>
+                    <div class="col-6 col-md-4 col-lg-3"><div class="eco-card p-3 h-100"><strong class="text-ink d-block">Docker + Vercel</strong><span class="small text-muted">Separated cloud hosting setup</span></div></div>
+                </div>
+
+                <!-- Academic Submission Card -->
+                <div class="eco-card p-4 reveal-up">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-mortarboard text-emerald me-2"></i>Project Presentation Details</h5>
+                    <div class="row g-3 small">
+                        <div class="col-md-4"><div class="text-muted">Project Title</div><div class="fw-bold text-ink">Intelligent E-Waste Classification Using Computer Vision</div></div>
+                        <div class="col-md-4"><div class="text-muted">Application Name</div><div class="fw-bold text-ink">EcoVision AI</div></div>
+                        <div class="col-md-4"><div class="text-muted">Project Type</div><div class="fw-bold text-ink">Individual Java Mini Project</div></div>
+                        <div class="col-md-4"><div class="text-muted">Submitted By</div><div class="fw-semibold text-slate">[Your Name · Roll No.]</div></div>
+                        <div class="col-md-4"><div class="text-muted">Faculty Guide</div><div class="fw-semibold text-slate">[Faculty Name · Department]</div></div>
+                        <div class="col-md-4"><div class="text-muted">Live API Status</div><div id="aboutHealthSummary" class="font-mono text-emerald-dark fw-semibold">Checking...</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- API Settings Modal -->
+    <div class="modal fade" id="apiSettingsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg">
+                <div class="modal-header border-bottom">
+                    <h6 class="modal-title fw-bold"><i class="bi bi-plug me-2 text-emerald"></i>Backend API Connection</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <label for="apiUrlInput" class="form-label small fw-semibold">Spring Boot API Base URL</label>
+                    <input type="url" class="form-control font-mono small" id="apiUrlInput" placeholder="https://your-backend.onrender.com">
+                </div>
+                <div class="modal-footer border-top">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="resetApiUrlBtn">Reset Default</button>
+                    <button type="button" class="btn btn-eco btn-sm" id="saveApiUrlBtn">Save &amp; Reload</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="eco-footer">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span class="small text-muted"><strong class="text-ink">EcoVision AI</strong> · Intelligent E-Waste Classification Using Computer Vision</span>
+            <div class="d-flex gap-3 small fw-semibold">
+                <a href="index.html" class="text-decoration-none text-slate">Home</a>
+                <a href="classify.html" class="text-decoration-none text-slate">Classifier</a>
+                <a href="history.html" class="text-decoration-none text-slate">History</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const el = document.getElementById("aboutHealthSummary");
+            try {
+                const h = await window.EcoAPI.getHealth();
+                el.textContent = `${h.status} · OpenCV ${h.opencvVersion} · DB ${h.databaseStatus} (${h.demoMode ? "DEMO" : "ONNX"})`;
+            } catch {
+                el.textContent = "Backend unreachable (" + window.EcoConfig.API_BASE_URL + ")";
+                el.classList.replace("text-emerald-dark", "text-danger");
+            }
+        });
+    </script>
+</body>
+</html>

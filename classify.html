@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classify E-Waste — EcoVision AI</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta name="description" content="Upload an e-waste image to classify it using OpenCV DNN and MobileNetV2 in Java Spring Boot, with recycling recommendations.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+    <div id="globalDemoBanner" class="demo-top-banner d-none">
+        <div class="container d-flex align-items-center justify-content-center gap-2 text-center">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            <span><strong>Demo Mode Active:</strong> Pretrained ONNX model file is unavailable. Running OpenCV visual heuristic fallback.</span>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg eco-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <span class="brand-mark"><i class="bi bi-recycle"></i></span>
+                <span class="brand-text">EcoVision <span>AI</span></span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#ecoNav" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="ecoNav">
+                <ul class="navbar-nav mx-auto gap-1 my-2 my-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="classify.html">Classify E-Waste</a></li>
+                    <li class="nav-item"><a class="nav-link" href="history.html">History</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Project</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" id="navEngineStatus" class="engine-pill" data-bs-toggle="modal" data-bs-target="#apiSettingsModal">
+                        <span class="dot"></span>Checking API
+                    </button>
+                    <a href="history.html" class="btn btn-eco-outline btn-sm px-3 py-2">
+                        <i class="bi bi-clock-history me-1"></i>History
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-banner">
+            <div class="container">
+                <div class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+                    <div>
+                        <div class="section-eyebrow">Computer Vision Analyzer</div>
+                        <h1>Upload &amp; Classify E-Waste</h1>
+                        <p class="text-slate mb-0">Upload any electronic item image or pick a quick sample below to run live OpenCV DNN classification.</p>
+                    </div>
+                    <div class="small text-muted fw-medium">
+                        <i class="bi bi-shield-check text-emerald me-1"></i>JPG, PNG, WebP, BMP · Max 10 MB
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-4 py-md-5">
+            <div class="container">
+                <div class="row g-4">
+                    <!-- Left Column: Upload & Preview -->
+                    <div class="col-lg-5">
+                        <div class="eco-card p-4">
+                            <h5 class="fw-bold mb-3"><i class="bi bi-cloud-arrow-up text-emerald me-2"></i>Image Input</h5>
+
+                            <!-- Dropzone -->
+                            <div id="uploadZone" class="upload-zone" tabindex="0" role="button" aria-label="Upload e-waste image">
+                                <input type="file" id="imageFileInput" accept="image/jpeg,image/png,image/webp,image/bmp" class="d-none">
+                                <div class="upload-icon-circle"><i class="bi bi-image"></i></div>
+                                <h6 class="fw-bold text-ink mb-1">Drag &amp; drop an e-waste photo here</h6>
+                                <p class="small text-muted mb-3">or click to browse from your computer or phone</p>
+                                <span class="btn btn-eco-outline btn-sm px-3">Choose Image</span>
+                            </div>
+
+                            <!-- Preview Stage -->
+                            <div id="previewWrapper" class="d-none mt-2">
+                                <div class="preview-stage">
+                                    <img id="previewImage" src="" alt="Selected e-waste preview">
+                                    <div id="scanOverlay" class="scan-overlay d-none">
+                                        <div class="scan-line"></div>
+                                        <div class="spinner-border text-light mb-2" role="status"></div>
+                                        <div class="fw-bold small">Running OpenCV DNN Analysis...</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between mt-2 small text-muted">
+                                    <span id="previewMeta" class="text-truncate pe-2">—</span>
+                                    <button type="button" id="clearImageBtn" class="btn btn-link btn-sm text-danger text-decoration-none p-0 fw-semibold">
+                                        <i class="bi bi-x-circle me-1"></i>Remove
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Action Button -->
+                            <div class="d-grid mt-3">
+                                <button type="button" id="classifyBtn" class="btn btn-eco btn-lg" disabled>
+                                    <i class="bi bi-cpu me-2"></i>Analyze with EcoVision AI
+                                </button>
+                            </div>
+
+                            <div id="classifyError" class="alert alert-danger small mt-3 mb-0 d-none" role="alert"></div>
+
+                            <!-- Quick Demo Sample Images -->
+                            <div class="mt-4 pt-3 border-top">
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <span class="small fw-bold text-ink">Quick Demo Samples</span>
+                                    <span class="small text-muted">Click to load</span>
+                                </div>
+                                <div class="sample-grid" id="sampleImagesGrid"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Result & Diagnostics -->
+                    <div class="col-lg-7">
+                        <!-- Empty State -->
+                        <div id="resultEmptyState" class="eco-card p-5 text-center h-100 d-flex flex-column align-items-center justify-content-center">
+                            <div class="upload-icon-circle mb-3" style="width: 72px; height: 72px; background: var(--eco-surface-soft);">
+                                <i class="bi bi-upc-scan fs-2 text-emerald"></i>
+                            </div>
+                            <h5 class="fw-bold text-ink mb-2">Ready to Classify</h5>
+                            <p class="text-muted small mb-0" style="max-width: 390px;">
+                                Upload an image on the left (or select one of the 5 studio samples) and click
+                                <strong>Analyze with EcoVision AI</strong> to view the predicted category, real MobileNetV2 probabilities,
+                                OpenCV edge/contour overlay, and recycling instructions.
+                            </p>
+                        </div>
+
+                        <!-- Live Result Panel -->
+                        <div id="resultPanel" class="d-none">
+                            <!-- Hero Prediction Card -->
+                            <div class="eco-card p-4 mb-4">
+                                <div id="resultDemoWarning" class="alert alert-warning small py-2 px-3 mb-3 d-none">
+                                    <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                                    <strong>DEMO MODE:</strong> Pretrained ONNX model was not loaded; result is an OpenCV heuristic estimate only.
+                                </div>
+
+                                <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-3">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div id="resIconBox" class="cat-icon-chip" style="width: 56px; height: 56px; font-size: 1.6rem;"></div>
+                                        <div>
+                                            <div class="text-uppercase small fw-bold text-muted tracking-wide">Predicted Category</div>
+                                            <h2 id="resCategoryName" class="fw-bold mb-1">—</h2>
+                                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                                <span id="resConfLevelBadge" class="badge rounded-pill"></span>
+                                                <span id="resEngineTag" class="badge bg-light text-secondary border font-mono" style="font-size: 0.7rem;"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="text-sm-end">
+                                        <div class="display-6 fw-bold text-ink lh-1" id="resConfidencePct">0%</div>
+                                        <div class="small text-muted mt-1">Confidence Score</div>
+                                        <div class="small font-mono text-emerald-dark mt-1" id="resMetaTiming">0 ms · ID #—</div>
+                                    </div>
+                                </div>
+
+                                <div class="p-3 rounded-3 bg-light border small text-slate mb-3" id="resDecisionBasis"></div>
+
+                                <h6 class="fw-bold small text-uppercase text-muted tracking-wide mb-2">All 5 Category Probabilities</h6>
+                                <div id="resCategoryBars" class="vstack gap-2"></div>
+                            </div>
+
+                            <!-- OpenCV Visual Comparison & Model Diagnostics -->
+                            <div class="eco-card p-4 mb-4">
+                                <ul class="nav eco-tabs flex-wrap flex-sm-nowrap mb-3 gap-2" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tabOverlay" type="button" role="tab">
+                                            <i class="bi bi-layers me-1"></i>OpenCV Overlay
+                                        </button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabModel" type="button" role="tab">
+                                            <i class="bi bi-diagram-3 me-1"></i>MobileNetV2 Top-5
+                                        </button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabFeatures" type="button" role="tab">
+                                            <i class="bi bi-sliders me-1"></i>CV Features
+                                        </button>
+                                    </li>
+                                </ul>
+
+                                <div class="tab-content">
+                                    <div class="tab-pane fade show active" id="tabOverlay" role="tabpanel">
+                                        <div class="row g-3">
+                                            <div class="col-sm-6">
+                                                <div class="small fw-semibold text-muted mb-1">Original Input</div>
+                                                <img id="resOriginalThumb" class="cv-compare-img light-bg" src="" alt="Original uploaded image">
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <div class="small fw-semibold text-muted mb-1">OpenCV Canny Edges &amp; Contours</div>
+                                                <img id="resCvOverlay" class="cv-compare-img" src="" alt="OpenCV processed edge and contour visualization">
+                                            </div>
+                                        </div>
+                                        <div class="small text-muted mt-2">
+                                            Emerald traces mark Canny edges and rectangular contours extracted by OpenCV before/alongside MobileNetV2 inference.
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="tabModel" role="tabpanel">
+                                        <p class="small text-muted mb-2">Raw ImageNet-1000 softmax probabilities returned directly by <code>mobilenetv2-12.onnx</code> via OpenCV DNN:</p>
+                                        <div id="resTopModelPreds" class="vstack gap-2"></div>
+                                    </div>
+                                    <div class="tab-pane fade" id="tabFeatures" role="tabpanel">
+                                        <div id="resFeaturesGrid" class="row g-2"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Recycling Recommendations -->
+                            <div class="eco-card p-4" id="resRecyclingCard"></div>
+
+                            <div class="d-flex flex-wrap gap-2 mt-3">
+                                <a href="history.html" class="btn btn-eco-outline btn-sm">
+                                    <i class="bi bi-clock-history me-1"></i>View Saved History
+                                </a>
+                                <button type="button" id="classifyAnotherBtn" class="btn btn-eco btn-sm">
+                                    <i class="bi bi-plus-circle me-1"></i>Classify Another Item
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Backend API Settings Modal -->
+    <div class="modal fade" id="apiSettingsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg">
+                <div class="modal-header border-bottom">
+                    <h6 class="modal-title fw-bold"><i class="bi bi-plug me-2 text-emerald"></i>Backend API Connection</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <label for="apiUrlInput" class="form-label small fw-semibold">Spring Boot API Base URL</label>
+                    <input type="url" class="form-control font-mono small" id="apiUrlInput" placeholder="https://your-backend.onrender.com">
+                </div>
+                <div class="modal-footer border-top">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="resetApiUrlBtn">Reset Default</button>
+                    <button type="button" class="btn btn-eco btn-sm" id="saveApiUrlBtn">Save &amp; Reload</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="eco-footer">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span class="small text-muted"><strong class="text-ink">EcoVision AI</strong> · Intelligent E-Waste Classification Using Computer Vision</span>
+            <div class="d-flex gap-3 small fw-semibold">
+                <a href="index.html" class="text-decoration-none text-slate">Home</a>
+                <a href="history.html" class="text-decoration-none text-slate">History</a>
+                <a href="about.html" class="text-decoration-none text-slate">About</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/classify.js"></script>
+</body>
+</html>
